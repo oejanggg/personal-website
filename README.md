@@ -2,7 +2,7 @@
 
 Data scientist and AI engineer in Melbourne.
 
-**[oejanggg.github.io/personalwebsite](https://oejanggg.github.io/personalwebsite/)**
+**[oejanggg.github.io/personal-website](https://oejanggg.github.io/personal-website/)**
 
 This repository is the source of my personal website: selected work from Telkom Indonesia, open-source projects, research, and my CV.
 
