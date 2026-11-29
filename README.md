@@ -1,13 +1,16 @@
-# Personal website
+# Rayes Gifari
 
-Plain HTML and CSS with no build step. Hosted free on GitHub Pages.
+Data scientist and AI engineer in Melbourne.
 
-## Before publishing
+**[oejanggg.github.io/personalwebsite](https://oejanggg.github.io/personalwebsite/)**
 
-1. Search for `class="todo"` and replace every highlighted placeholder (availability and work rights, case study details, public projects).
-2. Add your CV as `cv.pdf` in this folder. Consider a web version without your phone number.
+This repository is the source of my personal website: selected work from Telkom Indonesia, open-source projects, research, and my CV.
 
-## Preview locally
+## Built with
+
+Hand-written HTML and CSS, with a few lines of JavaScript for the opening animation. No framework and no build step. Hosted on GitHub Pages.
+
+## Run it locally
 
 ```bash
 python3 -m http.server 4173
@@ -15,14 +18,6 @@ python3 -m http.server 4173
 
 Then open http://localhost:4173.
 
-## Publish on GitHub Pages
+## Contact
 
-The site lives in https://github.com/oejanggg/personalwebsite and is served at https://oejanggg.github.io/personalwebsite/.
-
-One-time setup: in the repository, go to Settings, then Pages. Set Source to "Deploy from a branch", branch `main`, folder `/ (root)`, and save.
-
-After that, every `git push` to `main` updates the site within a minute or two.
-
-## Adding a case study
-
-Copy `work/finance-reconciliation.html`, rename it, rewrite the content, and on `index.html` swap that project's "Write-up in progress" line for a "Read the case study" link.
+[LinkedIn](https://www.linkedin.com/in/rayesgifari) or [email](mailto:rayesgifari23@gmail.com).
