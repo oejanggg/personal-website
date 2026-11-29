@@ -99,10 +99,24 @@ section.block > h2 { font-size: 1.75rem; letter-spacing: -0.02em; line-height: 1
 .work .soon { display: inline-block; margin-top: 0.75rem; color: var(--muted); font-size: 0.9375rem; }
 
 /* projects */
-.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.25rem; }
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+@media (max-width: 720px) { .projects { grid-template-columns: minmax(0, 1fr); } }
 .project { background: var(--wash); border-radius: 10px; padding: 1.5rem; }
 .project h3 { margin: 0 0 0.4rem; font-size: 1.125rem; }
-.project p { margin: 0; color: var(--muted); font-size: 0.9375rem; }
+.project { display: flex; flex-direction: column; }
+.project p { margin: 0; font-size: 0.9375rem; }
+.project .stack { color: var(--muted); margin-top: 0.75rem; }
+.project .links { margin-top: auto; padding-top: 1rem; display: flex; gap: 1.25rem; font-weight: 500; }
+
+/* research */
+.paper { max-width: 46rem; border-left: 3px solid var(--match); padding: 0.25rem 0 0.25rem 1.25rem; }
+.paper h3 { font-size: 1.25rem; line-height: 1.35; letter-spacing: -0.01em; margin: 0 0 0.5rem; }
+.paper p { margin: 0; color: var(--muted); max-width: var(--measure); }
+
+/* other projects */
+.others { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 1.25rem 2.5rem; }
+.others strong { display: block; }
+.others span { color: var(--muted); font-size: 0.9375rem; }
 
 /* path */
 .path { list-style: none; margin: 0; padding: 0; max-width: 46rem; }

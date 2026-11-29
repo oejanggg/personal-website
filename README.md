@@ -17,21 +17,11 @@ Then open http://localhost:4173.
 
 ## Publish on GitHub Pages
 
-1. On GitHub, create a public repository named `<your-username>.github.io`. That exact name makes the site live at `https://<your-username>.github.io`.
-2. In this folder, run:
+The site lives in https://github.com/oejanggg/personalwebsite and is served at https://oejanggg.github.io/personalwebsite/.
 
-```bash
-git init -b main
-git add .
-git commit -m "First version of personal site"
-git remote add origin https://github.com/<your-username>/<your-username>.github.io.git
-git push -u origin main
-```
+One-time setup: in the repository, go to Settings, then Pages. Set Source to "Deploy from a branch", branch `main`, folder `/ (root)`, and save.
 
-3. In the repository, go to Settings, then Pages. Set Source to "Deploy from a branch", branch `main`, folder `/ (root)`.
-4. Wait a minute or two, then open `https://<your-username>.github.io`.
-
-Every later `git push` updates the site.
+After that, every `git push` to `main` updates the site within a minute or two.
 
 ## Adding a case study
 
