@@ -1,135 +1,194 @@
-// Hero artwork: scattered records settle into a reconciled table.
-// Flagged records arrive highlighted, then turn green once fixed.
+// Hero artwork: a stream of AI output meets a business-goal filter.
+// Most pieces drop away; the ones that fit pass, turn green and stack up as finished work.
 (function () {
   var canvas = document.getElementById('art');
   if (!canvas || !canvas.getContext) return;
   var ctx = canvas.getContext('2d');
-  var animate = document.documentElement.classList.contains('js-anim');
+  var still = !document.documentElement.classList.contains('js-anim');
 
   var C = {
-    ink: '#17202f', mid: '#8b94a3', light: '#cdd3dc',
-    highlight: '#ffe27a', match: '#1d7a52', pending: '#dde1e7'
+    ink: '#17202f', mid: '#8b94a3', light: '#cdd3dc', rule: '#e6e9ee',
+    match: '#1d7a52', wash: '#e3f2ea', muted: '#5b6474'
   };
+  var FONT = '500 12px "Schibsted Grotesk", system-ui, sans-serif';
+  var ROWS = 10;
 
-  var ROWS = 13;
-  var COLS = [0.16, 0.36, 0.22];          // bar column widths as share of usable width
-  var FLAGGED = [1, 4, 7, 11];             // rows that start out of balance
-  var seed = 11;
+  var seed = 7;
   function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
-  function ease(t) { return 1 - Math.pow(1 - t, 3); }
 
-  var items = [];
-  for (var r = 0; r < ROWS; r++) {
-    var flagged = FLAGGED.indexOf(r) !== -1;
-    for (var c = 0; c < 4; c++) {
-      items.push({
-        row: r, col: c, flagged: flagged,
-        lenJitter: 0.55 + rnd() * 0.45,
-        sx: rnd(), sy: rnd(), rot: (rnd() - 0.5) * 1.4,
-        delay: rnd() * 0.7
-      });
-    }
-  }
+  var W, H, filterX, stackX, stackW, top, rowH, barH;
+  var items, stack, pulses, clock, spawnIn;
 
-  var W, H, layout;
   function measure() {
     var rect = canvas.getBoundingClientRect();
     var dpr = window.devicePixelRatio || 1;
     W = rect.width; H = rect.height;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var pad = W * 0.06, gap = W * 0.04;
-    var usable = W - pad * 2 - gap * 3 - 14;
-    var rowH = (H - pad * 2) / ROWS;
-    var x = pad, colX = [], colW = [];
-    COLS.forEach(function (f) { colX.push(x); colW.push(usable * f / 0.74); x += usable * f / 0.74 + gap; });
-    colX.push(W - pad - 10);
-    layout = { pad: pad, rowH: rowH, colX: colX, colW: colW, barH: Math.max(5, rowH * 0.28) };
+    filterX = W * 0.46;
+    stackX = filterX + W * 0.08;
+    stackW = W - stackX - W * 0.1;
+    top = H * 0.16;
+    rowH = (H * 0.76) / ROWS;
+    barH = Math.max(5, Math.round(H * 0.017));
   }
 
-  function target(it) {
-    var y = layout.pad + layout.rowH * (it.row + 0.5);
-    if (it.col === 3) return { x: layout.colX[3], y: y, w: 10, h: 10 };
-    var w = layout.colW[it.col] * (it.col === 1 ? it.lenJitter : Math.min(1, it.lenJitter + 0.25));
-    return { x: layout.colX[it.col], y: y, w: w, h: layout.barH };
+  function reset() {
+    items = []; stack = []; pulses = []; clock = 0; spawnIn = 0;
+    for (var i = 0; i < 900; i++) update(1 / 30);   // start mid-flow, not empty
   }
 
-  // fixedAt: time (s) a flagged row turns green; matches the ledger's own timing
-  function fixedAt(row) { return 1.9 + FLAGGED.indexOf(row) * 0.45; }
-
-  function roundRect(x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
-  }
-
-  function draw(time) {
-    ctx.clearRect(0, 0, W, H);
-    // faint row rules, like ledger lines
-    ctx.strokeStyle = C.pending; ctx.lineWidth = 1;
-    var settle = Math.min(1, Math.max(0, (time - 0.9) / 0.8));
-    ctx.globalAlpha = settle;
-    for (var r = 1; r < ROWS; r++) {
-      var y = Math.round(layout.pad + layout.rowH * r) + 0.5;
-      ctx.beginPath(); ctx.moveTo(layout.pad, y); ctx.lineTo(W - layout.pad, y); ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
-
-    // repaired rows keep a soft green band, fading in as each one is fixed
-    FLAGGED.forEach(function (row) {
-      var a = Math.min(1, Math.max(0, (time - fixedAt(row)) / 0.4));
-      if (a <= 0) return;
-      ctx.globalAlpha = a;
-      ctx.fillStyle = '#e3f2ea';
-      roundRect(layout.pad * 0.5, layout.pad + layout.rowH * row + 2, W - layout.pad, layout.rowH - 4, 4);
-      ctx.fill();
+  function spawn() {
+    var y = top + rnd() * rowH * ROWS;
+    items.push({
+      x: -60, y: y, baseY: y, w: 14 + rnd() * 36,
+      vx: W * (0.1 + rnd() * 0.05), phase: rnd() * 6.3,
+      fit: rnd() < 0.22, state: 'flow', a: 1, vy: 0,
+      tone: rnd() < 0.55 ? C.light : C.mid
     });
-    ctx.globalAlpha = 1;
+  }
 
-    items.forEach(function (it) {
-      var t = ease(Math.min(1, Math.max(0, (time - it.delay) / 1.1)));
-      var tg = target(it);
-      var x = it.sx * (W - tg.w) + (tg.x - it.sx * (W - tg.w)) * t;
-      var y = it.sy * H + (tg.y - it.sy * H) * t;
-      var rot = it.rot * (1 - t);
-      var fixed = !it.flagged || time >= fixedAt(it.row);
+  function addToStack(it) {
+    stack.push({ x: it.x, y: it.y, w: it.w, tw: stackW * (0.4 + rnd() * 0.55), g: 0, a: 1, leaving: false });
+    var live = stack.filter(function (s) { return !s.leaving; });
+    if (live.length > ROWS) live[0].leaving = true;
+  }
 
-      ctx.save();
-      ctx.translate(x + tg.w / 2, y);
-      ctx.rotate(rot);
-      if (it.col === 3) {
-        ctx.beginPath(); ctx.arc(0, 0, tg.w / 2, 0, Math.PI * 2);
-        ctx.fillStyle = (t >= 1 && fixed) ? C.match : C.pending;
-        ctx.fill();
-      } else {
-        var color = it.col === 1 ? C.ink : it.col === 0 ? C.mid : C.light;
-        if (it.flagged && !fixed && it.col === 1) {
-          ctx.fillStyle = C.highlight;
-          roundRect(-tg.w / 2 - 4, -tg.h / 2 - 4, tg.w + 8, tg.h + 8, 3); ctx.fill();
+  function update(dt) {
+    clock += dt;
+    spawnIn -= dt;
+    while (spawnIn <= 0) { spawn(); spawnIn += 0.16 + rnd() * 0.2; }
+
+    for (var i = items.length - 1; i >= 0; i--) {
+      var it = items[i];
+      if (it.state === 'flow') {
+        it.x += it.vx * dt;
+        it.y = it.baseY + Math.sin(clock * 1.4 + it.phase) * H * 0.01;
+        if (it.x + it.w >= filterX) {
+          if (it.fit) {
+            pulses.push({ y: it.y, age: 0 });
+            addToStack(it);
+            items.splice(i, 1);
+          } else {
+            it.state = 'drop';
+            it.vy = -H * 0.04;
+          }
         }
-        ctx.fillStyle = color;
-        roundRect(-tg.w / 2, -tg.h / 2, tg.w, tg.h, tg.h / 2); ctx.fill();
+      } else {
+        it.vy += H * 0.8 * dt;
+        it.y += it.vy * dt;
+        it.x -= it.vx * dt * 0.15;
+        it.a -= dt * 1.3;
+        if (it.a <= 0 || it.y > H + 20) items.splice(i, 1);
       }
-      ctx.restore();
+    }
+
+    var k = Math.min(1, dt * 5);
+    for (var j = 0; j < stack.length; j++) {
+      var s = stack[j];
+      var ty = top + rowH * (j + 0.5);
+      s.x += (stackX - s.x) * k;
+      s.y += (ty - s.y) * k;
+      s.w += (s.tw - s.w) * k;
+      s.g = Math.min(1, s.g + dt * 1.6);
+      if (s.leaving) s.a -= dt * 2.5;
+    }
+    stack = stack.filter(function (s) { return s.a > 0; });
+
+    pulses.forEach(function (p) { p.age += dt; });
+    pulses = pulses.filter(function (p) { return p.age < 0.6; });
+  }
+
+  function bar(x, y, w, h, color, alpha) {
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = color;
+    var r = h / 2;
+    ctx.beginPath();
+    ctx.moveTo(x + r, y - r); ctx.lineTo(x + w - r, y - r);
+    ctx.arc(x + w - r, y, r, -Math.PI / 2, Math.PI / 2);
+    ctx.lineTo(x + r, y + r);
+    ctx.arc(x + r, y, r, Math.PI / 2, Math.PI * 1.5);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    // labels
+    ctx.font = FONT; ctx.fillStyle = C.muted; ctx.textBaseline = 'alphabetic';
+    ctx.fillText('AI output', 0, H * 0.08);
+    ctx.fillText('Business goal', filterX - 4, H * 0.08);
+
+    // ledger rules on the finished side
+    ctx.strokeStyle = C.rule; ctx.lineWidth = 1;
+    for (var r = 1; r < ROWS; r++) {
+      var ly = Math.round(top + rowH * r) + 0.5;
+      ctx.beginPath(); ctx.moveTo(stackX - 6, ly); ctx.lineTo(W, ly); ctx.stroke();
+    }
+
+    // the filter
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 2;
+    ctx.setLineDash([3, 5]);
+    ctx.beginPath(); ctx.moveTo(filterX, H * 0.12); ctx.lineTo(filterX, H * 0.95); ctx.stroke();
+    ctx.setLineDash([]);
+    pulses.forEach(function (p) {
+      var t = p.age / 0.6;
+      ctx.globalAlpha = 1 - t;
+      ctx.strokeStyle = C.match; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(filterX, p.y - 10 - t * 6); ctx.lineTo(filterX, p.y + 10 + t * 6); ctx.stroke();
+      ctx.globalAlpha = 1;
+    });
+
+    // incoming and rejected output
+    items.forEach(function (it) {
+      bar(it.x, it.y, it.w, barH, it.state === 'drop' ? C.light : it.tone, Math.max(0, it.a));
+    });
+
+    // finished work
+    stack.forEach(function (s) {
+      if (s.g < 1) {
+        ctx.globalAlpha = (1 - s.g) * s.a;
+        ctx.fillStyle = C.wash;
+        ctx.fillRect(stackX - 6, s.y - rowH / 2 + 2, W - stackX + 6, rowH - 4);
+        ctx.globalAlpha = 1;
+      }
+      bar(s.x, s.y, s.w, barH, C.ink, s.a);
+      ctx.globalAlpha = s.a * s.g;
+      ctx.fillStyle = C.match;
+      ctx.beginPath(); ctx.arc(W - 6, s.y, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 1;
     });
   }
 
-  var END = fixedAt(FLAGGED[FLAGGED.length - 1]) + 0.1;
-  var start = null, done = !animate;
-
+  var running = false, visible = true, last = 0;
   function frame(now) {
-    if (start === null) start = now;
-    var time = (now - start) / 1000;
-    draw(Math.min(time, END));
-    if (time < END) requestAnimationFrame(frame); else done = true;
+    if (!running) return;
+    var dt = Math.min(0.05, (now - last) / 1000 || 0);
+    last = now;
+    update(dt); draw();
+    requestAnimationFrame(frame);
   }
+  function play() {
+    if (still || running || !visible || document.hidden) return;
+    running = true; last = performance.now(); requestAnimationFrame(frame);
+  }
+  function pause() { running = false; }
 
-  measure();
-  if (animate) requestAnimationFrame(frame); else draw(END);
+  measure(); reset(); draw();
+  play();
 
-  var resizeTimer;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      visible ? play() : pause();
+    }).observe(canvas);
+  }
+  document.addEventListener('visibilitychange', function () { document.hidden ? pause() : play(); });
+
+  var t;
   window.addEventListener('resize', function () {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () { measure(); if (done) draw(END); }, 100);
+    clearTimeout(t);
+    t = setTimeout(function () { seed = 7; measure(); reset(); draw(); }, 120);
   });
 })();
