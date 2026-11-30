@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-agent AI chatbots case study, Rayes Gifari</title>
+  <meta name="description" content="How I built multi-agent AI chatbots at Telkom Indonesia that answer questions from tabular data, cutting manual research time by 50% for product owners and senior leaders.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Answers from the data, inside the chat tool people already use">
+  <meta property="og:description" content="Multi-agent AI chatbots at Telkom Indonesia that cut manual research time by 50%.">
+  <meta property="og:image" content="https://oejanggg.github.io/personal-website/images/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317202f'/%3E%3Crect x='7' y='9' width='12' height='4' rx='2' fill='%23fff'/%3E%3Crect x='7' y='19' width='12' height='4' rx='2' fill='%23fff'/%3E%3Ccircle cx='24' cy='11' r='2.5' fill='%2334c77f'/%3E%3Ccircle cx='24' cy='21' r='2.5' fill='%2334c77f'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script>
+    (function () {
+      var d = document.documentElement, saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      d.dataset.theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="name" href="../">Rayes Gifari</a>
+      <div class="right">
+        <nav aria-label="Main">
+          <a href="../#work">Work</a>
+          <a href="../#projects">Projects</a>
+          <a href="../#approach">Approach</a>
+          <a href="../#about">About</a>
+          <a class="cv" href="../cv.pdf">CV</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="case">
+      <a class="back" href="../#work">Back to all work</a>
+      <h1>Answers from the data, inside the chat tool people already use</h1>
+      <p class="summary">Product owners, project managers and senior leaders at Telkom Indonesia were spending hours pulling answers out of tabular data. I designed and built multi-agent AI chatbots that find the right data, run the analysis and explain the result, <strong>cutting manual research time by 50%</strong>.</p>
+
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Data scientist</dd></div>
+        <div><dt>Organisation</dt><dd>Telkom Indonesia</dd></div>
+        <div><dt>Used by</dt><dd>Product owners, PMs and senior leaders</dd></div>
+        <div><dt>Tools</dt><dd>Python, LLMs, multi-agent orchestration</dd></div>
+      </dl>
+
+      <h2>The problem</h2>
+      <p>Every new question about a product turned into a small research project: find the right table, work out what the columns mean, write the query, check the numbers, then write up the answer. For the people asking, that meant <strong>waiting, or deciding without the data</strong>. For the people answering, it meant the same kinds of questions on repeat.</p>
+
+      <h2>The decision that shaped the build</h2>
+      <p>Not one big chatbot, but <strong>a team of small ones</strong>. A single prompt asked to do everything is hard to test and hard to trust: when the answer is wrong, you can't tell which step failed. So I split the job between agents, each with one task that can be checked on its own.</p>
+
+      <figure>
+        <svg class="flow" viewBox="0 0 640 220" role="img" aria-label="A question passes through three agents, understand, query and check, and comes back as a short written answer with a chart">
+          <rect x="20" y="78" width="104" height="64" rx="10" fill="#fff" stroke="#17202f" stroke-width="1.5"/>
+          <rect x="34" y="96" width="70" height="5" rx="2.5" fill="#17202f"/>
+          <rect x="34" y="108" width="52" height="5" rx="2.5" fill="#8b94a3"/>
+          <rect x="34" y="120" width="60" height="5" rx="2.5" fill="#8b94a3"/>
+          <text x="72" y="166" font-size="13" font-weight="500" fill="#5b6474" text-anchor="middle">Question</text>
+          <path d="M132 110h22m-6-6 6 6-6 6" fill="none" stroke="#8b94a3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g>
+            <rect x="162" y="62" width="96" height="96" rx="12" fill="#17202f"/>
+            <text class="keep-light" x="210" y="104" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Understand</text>
+            <text class="keep-light" x="210" y="122" font-size="11" fill="#cdd3dc" text-anchor="middle">the question</text>
+          </g>
+          <path d="M266 110h22m-6-6 6 6-6 6" fill="none" stroke="#8b94a3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g>
+            <rect x="296" y="62" width="96" height="96" rx="12" fill="#17202f"/>
+            <text class="keep-light" x="344" y="104" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">Query</text>
+            <text class="keep-light" x="344" y="122" font-size="11" fill="#cdd3dc" text-anchor="middle">the right data</text>
+          </g>
+          <path d="M400 110h22m-6-6 6 6-6 6" fill="none" stroke="#8b94a3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g>
+            <rect x="430" y="62" width="96" height="96" rx="12" fill="#e3f2ea" stroke="#1d7a52" stroke-width="1.5"/>
+            <text x="478" y="104" font-size="13" font-weight="700" fill="#1d7a52" text-anchor="middle">Check</text>
+            <text x="478" y="122" font-size="11" fill="#1d7a52" text-anchor="middle">and explain</text>
+          </g>
+          <path d="M534 110h22m-6-6 6 6-6 6" fill="none" stroke="#8b94a3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="562" y="62" width="62" height="96" rx="10" fill="#fff" stroke="#17202f" stroke-width="1.5"/>
+          <rect x="572" y="104" width="8" height="18" rx="1" fill="#cdd3dc"/>
+          <rect x="584" y="94" width="8" height="28" rx="1" fill="#cdd3dc"/>
+          <rect x="596" y="84" width="8" height="38" rx="1" fill="#1d7a52"/>
+          <rect x="572" y="132" width="42" height="4" rx="2" fill="#17202f"/>
+          <rect x="572" y="141" width="30" height="4" rx="2" fill="#8b94a3"/>
+          <text x="593" y="182" font-size="13" font-weight="500" fill="#5b6474" text-anchor="middle">Answer</text>
+          <text x="344" y="42" font-size="12" fill="#5b6474" text-anchor="middle">Each step can be tested on its own</text>
+        </svg>
+        <figcaption>Simplified diagram. The production system is confidential.</figcaption>
+      </figure>
+
+      <h2>How it works</h2>
+      <ul>
+        <li><strong>Understand the question.</strong> Turns a plain-language question into a precise request for data.</li>
+        <li><strong>Query the right data.</strong> Picks the relevant tables and runs the analysis.</li>
+        <li><strong>Check and explain.</strong> Reviews the result and writes a short answer in plain language.</li>
+      </ul>
+      <p>The answer arrives <strong>inside the internal chat tools people already used</strong>, so nobody had to learn a new system to get it.</p>
+
+      <h2>The result</h2>
+      <div class="outcome">
+        <p><strong>50% less manual research time</strong> for product owners, project managers and senior leaders, who now get answers from the data in a conversation instead of a request queue.</p>
+      </div>
+
+      <h2>See the idea working</h2>
+      <p>The production system is internal, but <a href="https://oejanggg.github.io/auto-insight/">Insight Studio</a> is an open-source proof of concept you can try in your browser: ask a business question, and an LLM writes the SQL, charts the result and explains it, with every assumption visible.</p>
+
+      <p style="margin-top:3rem"><a href="../#work">Back to all work</a></p>
+    </main>
+
+    <footer class="site-footer">
+      <p>Rayes Gifari, Melbourne.</p>
+      <nav aria-label="Footer">
+        <a href="https://github.com/oejanggg">GitHub</a>
+        <a href="https://www.linkedin.com/in/rayesgifari">LinkedIn</a>
+        <a href="../cv.pdf">CV</a>
+      </nav>
+    </footer>
+  </div>
+  <script src="../theme.js"></script>
+</body>
+</html>

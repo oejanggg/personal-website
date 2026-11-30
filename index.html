@@ -4,189 +4,151 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rayes Gifari, data scientist and AI engineer in Melbourne</title>
-  <meta name="description" content="AI writes the code. I decide what it's for. Data scientist and AI engineer in Melbourne who ties AI work to real business goals and checks every answer before it ships.">
+  <meta name="description" content="Business problem first, model second. Data scientist and AI engineer in Melbourne with 6+ years of experience, who picks the problem worth solving, ties it to a business goal, and proves the answer holds up.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Rayes Gifari: AI writes the code. I decide what it's for.">
-  <meta property="og:description" content="Data scientist and AI engineer in Melbourne. I choose the problem worth solving, tie it to a business goal, and catch the answer that's confidently wrong.">
+  <meta property="og:title" content="Rayes Gifari: business problem first, model second">
+  <meta property="og:description" content="Data scientist and AI engineer in Melbourne with 6+ years of experience. 50% less manual research time, 70%+ faster leadership reporting, 20+ products brought into privacy compliance.">
   <meta property="og:url" content="https://oejanggg.github.io/personal-website/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://oejanggg.github.io/personal-website/images/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rayes Gifari, data scientist and AI engineer. Business problem first. Model second.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317202f'/%3E%3Crect x='7' y='9' width='12' height='4' rx='2' fill='%23fff'/%3E%3Crect x='7' y='19' width='12' height='4' rx='2' fill='%23fff'/%3E%3Ccircle cx='24' cy='11' r='2.5' fill='%2334c77f'/%3E%3Ccircle cx='24' cy='21' r='2.5' fill='%2334c77f'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('js-anim');
-    }
+    (function () {
+      var d = document.documentElement, saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      d.dataset.theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('js-anim');
+    })();
   </script>
 </head>
 <body>
   <div class="wrap">
     <header class="site-header">
       <a class="name" href="./">Rayes Gifari</a>
-      <nav aria-label="Main">
-        <a href="#approach">Approach</a>
-        <a href="#work">Work</a>
-        <a href="#projects">Projects</a>
-        <a href="#toolkit">Toolkit</a>
-        <a href="cv.pdf">CV</a>
-      </nav>
+      <div class="right">
+        <nav aria-label="Main">
+          <a href="#work">Work</a>
+          <a href="#projects">Projects</a>
+          <a href="#approach">Approach</a>
+          <a href="#about">About</a>
+          <a class="cv" href="cv.pdf">CV</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+        </button>
+      </div>
     </header>
 
     <main>
       <section class="hero" aria-labelledby="hero-title">
-        <h1 id="hero-title"><span>AI writes the code.</span> <span>I decide what it's&nbsp;for.</span></h1>
+        <h1 id="hero-title"><span>Business problem first.</span> <span>Model second.</span></h1>
         <div class="hero-top">
           <div>
-            <p class="lede">Anyone can get a model running in an afternoon now. The hard part is choosing the problem worth solving, tying it to a business goal, and catching the answer that's confidently wrong. That's the work I do.</p>
-            <p class="intro">I'm Rayes, a data scientist and AI engineer in Melbourne. Three years building AI and analytics at Telkom Indonesia; now finishing a Master of Data Science at the University of Melbourne.</p>
+            <p class="lede">Anyone can get a model running in an afternoon now. The hard part is <strong>choosing the problem worth solving</strong>, <strong>tying it to a business goal</strong>, and <strong>catching the answer that's confidently wrong</strong>. That's the work I do.</p>
+            <p class="intro">I'm Rayes, a data scientist and AI engineer in Melbourne with <strong>6+ years of experience turning operational data into decisions</strong>: 3+ years as a data scientist at Telkom Indonesia, and 3 years before that digitising engineering operations at PT. Prima Teknik Mandiri Bandung. Now finishing a <strong>Master of Data Science at the University of Melbourne</strong>.</p>
             <p class="status-line">On a student visa: available part-time during semester, full-time in university breaks, and full-time after I graduate in 2027.</p>
             <div class="actions">
-              <a class="button primary" href="#work">See the work</a>
-              <a class="button" href="cv.pdf">Download CV</a>
-              <a class="button" href="https://github.com/oejanggg">GitHub</a>
-              <a class="button" href="https://www.linkedin.com/in/rayesgifari">LinkedIn</a>
+              <a class="button primary" href="cv.pdf">Download CV</a>
+              <a class="button" href="#work">See the work</a>
             </div>
+            <p class="text-links">
+              <a href="https://github.com/oejanggg">GitHub</a>
+              <a href="https://www.linkedin.com/in/rayesgifari">LinkedIn</a>
+              <a href="mailto:rayesgifari23@gmail.com">rayesgifari23@gmail.com</a>
+            </p>
           </div>
           <figure class="art">
-            <canvas id="art" role="img" aria-label="A stream of AI output flows into a business-goal filter. Most pieces drop away; the few that fit pass through, turn green and stack up as finished work."></canvas>
-            <figcaption>AI generates plenty. I keep what serves the goal.</figcaption>
+            <canvas id="art" role="img" aria-label="A stream of possible answers flows into a business-goal filter. Most drop away; the few that fit pass through, turn green and stack up as finished work."></canvas>
+            <figcaption>Plenty of possible answers. I keep the ones that serve the goal.</figcaption>
           </figure>
         </div>
 
-        <div class="ledger">
-          <p class="ledger-caption">My CV, checked against the work behind it.</p>
+        <div class="results">
+          <p class="results-caption">Results at Telkom Indonesia, 2022–2026</p>
           <table>
             <thead>
-              <tr><th scope="col">Result</th><th scope="col">Where it came from</th><th scope="col">Status</th></tr>
+              <tr><th scope="col">Result</th><th scope="col">What I did</th><th scope="col">Tools</th></tr>
             </thead>
             <tbody>
-              <tr class="unchecked">
-                <td class="result"><span>Manual research time halved</span></td>
-                <td class="how">Multi-agent AI chatbots that answer questions from tabular data, used by product owners and senior leaders</td>
-                <td class="status"><span class="pending">Checking</span><span class="done">Matched</span></td>
+              <tr>
+                <td class="result"><strong>50% less</strong> manual research time for product owners and senior leaders</td>
+                <td>Designed and deployed multi-agent AI chatbots that query tabular data and summarise the findings</td>
+                <td class="tools">Python, LLM agents</td>
               </tr>
-              <tr class="unchecked">
-                <td class="result"><span>Published research on fake news detection</span></td>
-                <td class="how">Fine-tuning compared with multi-objective knowledge distillation for Indonesian fake news classification</td>
-                <td class="status"><span class="pending">Checking</span><span class="done">Matched</span></td>
+              <tr>
+                <td class="result"><strong>70%+ faster</strong> leadership reporting</td>
+                <td>Built the National Data Center (PDNS) recovery dashboard, combining infrastructure, availability and incident data in one view</td>
+                <td class="tools">Power BI, data modelling</td>
               </tr>
-              <tr class="unchecked">
-                <td class="result"><span>Leadership reporting time cut by 70%+</span></td>
-                <td class="how">Recovery dashboard for Indonesia's National Data Center, built in Power BI</td>
-                <td class="status"><span class="pending">Checking</span><span class="done">Matched</span></td>
+              <tr>
+                <td class="result"><strong>Hundreds of records</strong> reconciled into one trusted finance source</td>
+                <td>Traced the root causes of mismatches between BigQuery and Looker Studio for MyPertamina</td>
+                <td class="tools">BigQuery, SQL, Looker Studio</td>
               </tr>
-              <tr class="unchecked">
-                <td class="result"><span>One trusted set of finance figures</span></td>
-                <td class="how">Hundreds of mismatched records traced and reconciled between BigQuery and Looker Studio</td>
-                <td class="status"><span class="pending">Checking</span><span class="done">Matched</span></td>
+              <tr>
+                <td class="result"><strong>20+ products</strong> brought into compliance with Indonesia's data protection law</td>
+                <td>Led the division's first enterprise-wide UU PDP rollout and set its data governance standards</td>
+                <td class="tools">Data governance, CDMP</td>
               </tr>
-              <tr class="unchecked">
-                <td class="result"><span>20+ products made privacy-compliant</span></td>
-                <td class="how">First division-wide rollout of Indonesia's Personal Data Protection Law</td>
-                <td class="status"><span class="pending">Checking</span><span class="done">Matched</span></td>
+              <tr>
+                <td class="result"><strong>About AUD 125k saved</strong> (IDR 1.3B) in hiring and assessment costs</td>
+                <td>Designed recruitment and competency assessments for data scientist and data analyst roles across Telkom and Telkomsat</td>
+                <td class="tools">Assessment design</td>
+              </tr>
+              <tr>
+                <td class="result"><strong>About AUD 25k</strong> (IDR 260M) in operational efficiencies</td>
+                <td>Delivered data science and AI solutions end to end, from requirements and data modelling to testing and deployment</td>
+                <td class="tools">Python, SQL, ML</td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <section class="block" id="approach" aria-labelledby="approach-title">
-        <h2 id="approach-title">Where I fit when AI writes the code</h2>
-        <p class="block-intro">Code is cheap now. Judgement isn't. A team that ships AI fast still needs someone who knows what's worth building and can tell when the output is wrong.</p>
-        <ol class="steps">
-          <li class="reveal">
-            <svg viewBox="0 0 240 130" role="img" aria-label="An arrow landing in the centre of a target">
-              <circle cx="158" cy="65" r="44" fill="#fff" stroke="#cdd3dc" stroke-width="1.5"/>
-              <circle cx="158" cy="65" r="28" fill="#fff" stroke="#8b94a3" stroke-width="1.5"/>
-              <circle cx="158" cy="65" r="13" fill="#e3f2ea" stroke="#1d7a52" stroke-width="1.5"/>
-              <g class="slide" style="transition-delay:200ms">
-                <path d="M44 65h110" stroke="#17202f" stroke-width="2.5" stroke-linecap="round"/>
-                <path d="M146 58l9 7-9 7" fill="none" stroke="#17202f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M44 65l-9-8M44 65l-9 8M53 65l-9-8M53 65l-9 8" stroke="#8b94a3" stroke-width="2" stroke-linecap="round"/>
-              </g>
-              <circle class="pop" cx="158" cy="65" r="5" fill="#1d7a52"/>
-            </svg>
-            <h3><span class="n">1</span>Start with the decision, not the data</h3>
-            <p>Before any code, I pin down what the business is trying to decide and what a good answer is worth. Most failed AI projects answered a question nobody asked.</p>
-          </li>
-          <li class="reveal">
-            <svg viewBox="0 0 240 130" role="img" aria-label="An AI block sending out a fast stream of work">
-              <rect x="22" y="38" width="54" height="54" rx="10" fill="#17202f"/>
-              <text x="49" y="71" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">AI</text>
-              <g class="slide" style="transition-delay:100ms"><rect x="88" y="34" width="22" height="3" rx="1.5" fill="#cdd3dc"/><rect x="116" y="31" width="96" height="9" rx="4.5" fill="#8b94a3"/></g>
-              <g class="slide" style="transition-delay:220ms"><rect x="88" y="52" width="14" height="3" rx="1.5" fill="#cdd3dc"/><rect x="108" y="49" width="72" height="9" rx="4.5" fill="#17202f"/></g>
-              <g class="slide" style="transition-delay:340ms"><rect x="88" y="70" width="26" height="3" rx="1.5" fill="#cdd3dc"/><rect x="120" y="67" width="88" height="9" rx="4.5" fill="#8b94a3"/></g>
-              <g class="slide" style="transition-delay:460ms"><rect x="88" y="88" width="18" height="3" rx="1.5" fill="#cdd3dc"/><rect x="112" y="85" width="56" height="9" rx="4.5" fill="#cdd3dc"/></g>
-            </svg>
-            <h3><span class="n">2</span>Let AI do the heavy lifting</h3>
-            <p>I use LLMs and agents to move fast: drafting SQL, labelling data, writing the first version of a pipeline. Speed is the easy part.</p>
-          </li>
-          <li class="reveal">
-            <svg viewBox="0 0 240 130" role="img" aria-label="A magnifying glass checking rows of a table, with a green tick">
-              <rect x="20" y="20" width="148" height="90" rx="6" fill="#fff" stroke="#cdd3dc" stroke-width="1.5"/>
-              <g fill="#cdd3dc"><rect x="32" y="34" width="70" height="5" rx="2.5"/><rect x="112" y="34" width="40" height="5" rx="2.5"/><rect x="32" y="52" width="54" height="5" rx="2.5"/><rect x="112" y="52" width="34" height="5" rx="2.5"/><rect x="32" y="88" width="62" height="5" rx="2.5"/><rect x="112" y="88" width="38" height="5" rx="2.5"/></g>
-              <rect x="32" y="70" width="80" height="5" rx="2.5" fill="#17202f"/><rect x="120" y="70" width="30" height="5" rx="2.5" fill="#17202f"/>
-              <g class="slide" style="transition-delay:150ms">
-                <circle cx="92" cy="72" r="19" fill="none" stroke="#17202f" stroke-width="3"/>
-                <path d="M106 86l14 14" stroke="#17202f" stroke-width="5" stroke-linecap="round"/>
-              </g>
-              <circle cx="200" cy="65" r="22" fill="#e3f2ea"/>
-              <path class="draw" pathLength="1" d="M189 65l8 8 15-16" fill="none" stroke="#1d7a52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="transition-delay:700ms"/>
-            </svg>
-            <h3><span class="n">3</span>Check every answer before it ships</h3>
-            <p>Reconcile the numbers, test on data the model hasn't seen, show the assumptions. If a result can't be checked, it doesn't reach the people making decisions.</p>
-          </li>
-        </ol>
-      </section>
-
       <section class="block" id="work" aria-labelledby="work-title">
-        <h2 id="work-title">Selected work at Telkom Indonesia</h2>
-        <p class="block-intro">Enterprise work is confidential, so the visuals in these write-ups are rebuilt with synthetic data. The problems, methods and results are real.</p>
+        <h2 id="work-title">The stories behind the numbers</h2>
+        <p class="block-intro">Enterprise work is confidential, so diagrams in the case studies are rebuilt with synthetic data. The problems, methods and results are real.</p>
         <ul class="work">
           <li>
-            <div>
-              <h3>Chatbots that answer questions from tables</h3>
-              <p>Product owners and senior leaders spent hours digging through tabular data for answers. I designed multi-agent AI systems that find the right data, run the analysis and summarise it inside internal chat tools.</p>
-              <p class="tools">Python, LLMs, multi-agent orchestration</p>
-              <a class="read" href="#contact">Ask me about this project</a>
-            </div>
-            <div class="figure">50%<small>less manual research time</small></div>
+            <h3>Answers from the data, inside the chat tool people already use</h3>
+            <p>Product owners and senior leaders were spending hours pulling answers out of tables. I built multi-agent AI chatbots that <strong>find the right data, run the analysis and explain the result</strong>.</p>
+            <p class="tools">Python, LLMs, multi-agent orchestration</p>
+            <a class="read" href="work/multi-agent-chatbots.html">Read the case study</a>
           </li>
           <li>
-            <div>
-              <h3>Getting finance and operations to trust the same number</h3>
-              <p>MyPertamina's finance figures didn't match between BigQuery and the Looker Studio reports people actually read. I traced the root causes, reconciled hundreds of records and restored one source of truth.</p>
-              <p class="tools">BigQuery, SQL, Looker Studio, data quality rules</p>
-              <a class="read" href="work/finance-reconciliation.html">Read the case study</a>
-            </div>
-            <div class="figure">100s<small>of mismatched records reconciled</small></div>
+            <h3>Getting finance and operations to trust the same number</h3>
+            <p>MyPertamina's finance figures didn't match between BigQuery and the reports people read. I traced the root causes and <strong>restored one source of truth</strong>.</p>
+            <p class="tools">BigQuery, SQL, Looker Studio, data quality rules</p>
+            <a class="read" href="work/finance-reconciliation.html">Read the case study</a>
           </li>
           <li>
-            <div>
-              <h3>A single recovery view for the National Data Center</h3>
-              <p>Leadership was assembling status reports by hand from separate infrastructure, availability and incident sources. I brought them into one Power BI dashboard.</p>
-              <p class="tools">Power BI, data modelling, stakeholder interviews</p>
-              <a class="read" href="#contact">Ask me about this project</a>
-            </div>
-            <div class="figure">70%+<small>less time spent on leadership reporting</small></div>
+            <h3>A single recovery view for the National Data Center</h3>
+            <p>Leadership was assembling status reports by hand from three separate sources. I <strong>brought them into one dashboard</strong> that answers the questions leaders actually ask.</p>
+            <p class="tools">Power BI, data modelling, stakeholder interviews</p>
+            <a class="ask" href="#contact">Ask me about this project</a>
           </li>
           <li>
-            <div>
-              <h3>Bringing 20+ products under a new privacy law</h3>
-              <p>I led my division's first rollout of Indonesia's Personal Data Protection Law and set the governance standards teams used to comply. The same principles carry over to the Australian Privacy Act.</p>
-              <p class="tools">Data governance, CDMP framework, cross-team delivery</p>
-              <a class="read" href="#contact">Ask me about this project</a>
-            </div>
-            <div class="figure">20+<small>products brought into compliance</small></div>
+            <h3>Bringing 20+ products under a new privacy law</h3>
+            <p>I led my division's first rollout of Indonesia's Personal Data Protection Law and <strong>set the governance standards teams used to comply</strong>, principles that carry over to the Australian Privacy Act.</p>
+            <p class="tools">Data governance, CDMP framework, cross-team delivery</p>
+            <a class="ask" href="#contact">Ask me about this project</a>
           </li>
         </ul>
       </section>
 
       <section class="block" id="projects" aria-labelledby="projects-title">
-        <h2 id="projects-title">Open-source projects</h2>
-        <p class="block-intro">Code you can read and, where there's a demo, run in your browser.</p>
+        <h2 id="projects-title">Projects and research</h2>
+        <p class="block-intro">Open-source code you can read and, where there's a demo, run in your browser.</p>
         <div class="projects">
           <article class="project reveal">
             <svg viewBox="0 0 320 140" role="img" aria-label="A plain-language question becomes a SQL query, then a bar chart with a written insight">
@@ -209,7 +171,7 @@
               <rect class="fade" style="transition-delay:1250ms" x="238" y="114" width="44" height="4" rx="2" fill="#8b94a3"/>
             </svg>
             <h3>Insight Studio</h3>
-            <p>Ask a business question in plain language. An LLM reads the data dictionary, writes the SQL, charts the result and explains what moved. Every assumption and query stays visible.</p>
+            <p>Ask a business question in plain language. An LLM reads the data dictionary, writes the SQL, charts the result and explains what moved. <strong>Every assumption and query stays visible.</strong></p>
             <p class="stack">JavaScript, LLM, SQL, ECharts</p>
             <p class="links"><a href="https://oejanggg.github.io/auto-insight/">Live demo</a><a href="https://github.com/oejanggg/auto-insight">Code</a></p>
           </article>
@@ -218,7 +180,7 @@
               <rect x="18" y="18" width="70" height="13" rx="6.5" fill="#cdd3dc"/>
               <rect x="18" y="37" width="50" height="13" rx="6.5" fill="#cdd3dc"/>
               <rect x="14" y="52" width="92" height="21" rx="4" fill="#ffe27a"/>
-              <rect x="18" y="56" width="84" height="13" rx="6.5" fill="#17202f"/>
+              <rect class="keep-dark" x="18" y="56" width="84" height="13" rx="6.5" fill="#17202f"/>
               <rect x="18" y="79" width="44" height="13" rx="6.5" fill="#cdd3dc"/>
               <rect x="18" y="98" width="64" height="13" rx="6.5" fill="#cdd3dc"/>
               <rect x="18" y="117" width="36" height="13" rx="6.5" fill="#cdd3dc"/>
@@ -237,7 +199,7 @@
               <text x="220" y="126" font-size="12" fill="#5b6474">spam</text>
             </svg>
             <h3>WhatsApp chat labeler</h3>
-            <p>Finds potential customers whose WhatsApp enquiries went unanswered, in short, mixed Indonesian, Sundanese and English business chat. Runs locally, with a synthetic demo dataset.</p>
+            <p>Finds <strong>potential customers whose WhatsApp enquiries went unanswered</strong>, in short, mixed Indonesian, Sundanese and English business chat. Runs locally, with a synthetic demo dataset.</p>
             <p class="stack">Python, TF-IDF, IndoBERT, LLM-assisted labelling</p>
             <p class="links"><a href="https://github.com/oejanggg/whatsapp-chat-labeler">Code</a></p>
           </article>
@@ -252,7 +214,7 @@
                 <rect x="22" y="118" width="54" height="5" rx="2.5" transform="rotate(1.5 49 120)"/>
               </g>
               <rect x="16" y="66" width="80" height="13" rx="3" fill="#ffe27a" transform="rotate(2 56 72)"/>
-              <rect x="20" y="70" width="72" height="5" rx="2.5" fill="#17202f" transform="rotate(2 56 72)"/>
+              <rect class="keep-dark" x="20" y="70" width="72" height="5" rx="2.5" fill="#17202f" transform="rotate(2 56 72)"/>
               <path d="M134 70h16m-5-5 5 5-5 5" fill="none" stroke="#8b94a3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               <rect x="166" y="18" width="138" height="108" rx="6" fill="#fff" stroke="#cdd3dc" stroke-width="1.5"/>
               <path d="M166 24a6 6 0 0 1 6-6h126a6 6 0 0 1 6 6v10H166z" fill="#17202f"/>
@@ -266,11 +228,11 @@
               </g>
               <g class="flag">
                 <rect x="216" y="72" width="45" height="15" fill="#ffe27a"/>
-                <text x="235" y="83" font-size="11" font-weight="500" fill="#17202f">?</text>
+                <text class="keep-dark" x="235" y="83" font-size="11" font-weight="500" fill="#17202f">?</text>
               </g>
             </svg>
             <h3>Workshop inventory assistant</h3>
-            <p>Turns a hand-typed inventory spreadsheet into a clean, validated table and a phone-friendly dashboard, deployed on free Google tools.</p>
+            <p>Turns a hand-typed inventory spreadsheet into a <strong>clean, validated table</strong> and a phone-friendly dashboard, deployed on free Google tools.</p>
             <p class="stack">Google Apps Script, Sheets, LLM, data quality checks</p>
             <p class="links"><a href="https://github.com/oejanggg/workshop-inventory-assistant">Code</a></p>
           </article>
@@ -294,49 +256,151 @@
               <circle class="pop" cx="300" cy="34" r="4" fill="#1d7a52" style="transition-delay:1500ms"/>
             </svg>
             <h3>TaniJaga</h3>
-            <p>A cost ledger for smallholder farmers. AI reads handwritten receipts, flags duplicates and tampering, and works out each farm's break-even price per kilo for a bank credit report.</p>
+            <p>A cost ledger for smallholder farmers. AI reads handwritten receipts, flags duplicates and tampering, and works out each farm's <strong>break-even price per kilo</strong> for a bank credit report.</p>
             <p class="stack">TypeScript, Python, Gemini, Supabase</p>
             <p class="links"><a href="https://github.com/oejanggg/tanijogo">Code</a></p>
           </article>
+          <article class="paper" id="research">
+            <span class="kind">Published research</span>
+            <div>
+              <h3>A Comparative Study of Supervised Fine-Tuning and Multi-Objective Knowledge Distillation for Indonesian Fake News Classification</h3>
+              <p>Can a <strong>small, distilled model</strong> detect Indonesian fake news as well as a fully fine-tuned one? This paper compares the two approaches.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="also" id="more">
+          <h3>Also built</h3>
+          <p>Private or client work. Happy to talk through any of these.</p>
+          <ul class="others">
+            <li><strong>Perahu.id</strong><span>Fact-checking tools</span></li>
+            <li><strong>Customer service agent</strong><span>Agentic AI chatbot on the OpenAI API</span></li>
+            <li><strong>Social media sentiment</strong><span>Bluesky and Mastodon posts, analysed on high-performance computing</span></li>
+            <li><strong>Personal transport detection</strong><span>Computer vision with YOLOv8</span></li>
+            <li><strong>Accessibility helper</strong><span>Speech tool on OpenAI's Whisper API</span></li>
+            <li><strong>Talent matching</strong><span>Matching people to assignments, built on exploratory data analysis</span></li>
+            <li><strong>Workforce capability analysis</strong><span>Machine learning for capability planning</span></li>
+            <li><strong>People analytics platform</strong><span>Power BI map of digital talent across a division</span></li>
+          </ul>
         </div>
       </section>
 
-      <section class="block" id="research" aria-labelledby="research-title">
-        <h2 id="research-title">Research</h2>
-        <div class="paper">
-          <h3>A Comparative Study of Supervised Fine-Tuning and Multi-Objective Knowledge Distillation for Indonesian Fake News Classification</h3>
-          <p>Can a small, distilled model detect Indonesian fake news as well as a fully fine-tuned one? This paper compares the two approaches.</p>
-        </div>
+      <section class="block" id="approach" aria-labelledby="approach-title">
+        <h2 id="approach-title">How I approach a data problem</h2>
+        <p class="block-intro">Building a model is the quick part. The value is in <strong>picking the right problem</strong> and <strong>proving the answer holds up</strong>.</p>
+        <ol class="steps">
+          <li class="reveal">
+            <svg viewBox="0 0 240 130" role="img" aria-label="An arrow landing in the centre of a target">
+              <circle cx="158" cy="65" r="44" fill="#fff" stroke="#cdd3dc" stroke-width="1.5"/>
+              <circle cx="158" cy="65" r="28" fill="#fff" stroke="#8b94a3" stroke-width="1.5"/>
+              <circle cx="158" cy="65" r="13" fill="#e3f2ea" stroke="#1d7a52" stroke-width="1.5"/>
+              <g class="slide" style="transition-delay:200ms">
+                <path d="M44 65h110" stroke="#17202f" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M146 58l9 7-9 7" fill="none" stroke="#17202f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M44 65l-9-8M44 65l-9 8M53 65l-9-8M53 65l-9 8" stroke="#8b94a3" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <circle class="pop" cx="158" cy="65" r="5" fill="#1d7a52"/>
+            </svg>
+            <h3><span class="n">1</span>Start with the decision, not the data</h3>
+            <p>Before any analysis, I pin down <strong>what the business needs to decide</strong> and what a good answer is worth. A precise model that answers the wrong question is still a failure.</p>
+          </li>
+          <li class="reveal">
+            <svg viewBox="0 0 240 130" role="img" aria-label="Four tool tiles, SQL, BI, ML and LLM, with SQL selected as the simplest tool that works">
+              <g class="slide" style="transition-delay:100ms"><rect x="20" y="44" width="44" height="44" rx="9" fill="#fff" stroke="#1d7a52" stroke-width="2"/><text x="42" y="71" font-size="12" font-weight="700" fill="#17202f" text-anchor="middle">SQL</text></g>
+              <g class="slide" style="transition-delay:200ms"><rect x="74" y="44" width="44" height="44" rx="9" fill="#fff" stroke="#cdd3dc" stroke-width="1.5"/><text x="96" y="71" font-size="12" font-weight="500" fill="#5b6474" text-anchor="middle">BI</text></g>
+              <g class="slide" style="transition-delay:300ms"><rect x="128" y="44" width="44" height="44" rx="9" fill="#fff" stroke="#cdd3dc" stroke-width="1.5"/><text x="150" y="71" font-size="12" font-weight="500" fill="#5b6474" text-anchor="middle">ML</text></g>
+              <g class="slide" style="transition-delay:400ms"><rect x="182" y="44" width="44" height="44" rx="9" fill="#fff" stroke="#cdd3dc" stroke-width="1.5"/><text x="204" y="71" font-size="12" font-weight="500" fill="#5b6474" text-anchor="middle">LLM</text></g>
+              <rect class="draw" pathLength="1" x="13" y="37" width="58" height="58" rx="13" fill="none" stroke="#1d7a52" stroke-width="1.5" style="transition-delay:600ms"/>
+              <g class="pop"><circle cx="64" cy="40" r="9" fill="#1d7a52"/><path d="M60 40l3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+            </svg>
+            <h3><span class="n">2</span>Choose the simplest tool that works</h3>
+            <p>Sometimes that's a SQL query or a dashboard, sometimes machine learning or an LLM agent. I pick <strong>whatever answers the question most reliably</strong>, and use AI to move faster, not to skip the thinking.</p>
+          </li>
+          <li class="reveal">
+            <svg viewBox="0 0 240 130" role="img" aria-label="A magnifying glass checking rows of a table, with a green tick">
+              <rect x="20" y="20" width="148" height="90" rx="6" fill="#fff" stroke="#cdd3dc" stroke-width="1.5"/>
+              <g fill="#cdd3dc"><rect x="32" y="34" width="70" height="5" rx="2.5"/><rect x="112" y="34" width="40" height="5" rx="2.5"/><rect x="32" y="52" width="54" height="5" rx="2.5"/><rect x="112" y="52" width="34" height="5" rx="2.5"/><rect x="32" y="88" width="62" height="5" rx="2.5"/><rect x="112" y="88" width="38" height="5" rx="2.5"/></g>
+              <rect x="32" y="70" width="80" height="5" rx="2.5" fill="#17202f"/><rect x="120" y="70" width="30" height="5" rx="2.5" fill="#17202f"/>
+              <g class="slide" style="transition-delay:150ms">
+                <circle cx="92" cy="72" r="19" fill="none" stroke="#17202f" stroke-width="3"/>
+                <path d="M106 86l14 14" stroke="#17202f" stroke-width="5" stroke-linecap="round"/>
+              </g>
+              <circle cx="200" cy="65" r="22" fill="#e3f2ea"/>
+              <path class="draw" pathLength="1" d="M189 65l8 8 15-16" fill="none" stroke="#1d7a52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="transition-delay:700ms"/>
+            </svg>
+            <h3><span class="n">3</span>Prove it before it ships</h3>
+            <p>I <strong>reconcile the numbers</strong>, test on data the model hasn't seen, and make the assumptions visible. If a result can't be checked, it doesn't reach the people making decisions.</p>
+          </li>
+        </ol>
       </section>
 
-      <section class="block" id="more" aria-labelledby="more-title">
-        <h2 id="more-title">More projects</h2>
-        <p class="block-intro">Private or client work. Happy to talk through any of these.</p>
-        <ul class="others">
-          <li><strong>Perahu.id</strong><span>Fact-checking tools</span></li>
-          <li><strong>Customer service agent</strong><span>Agentic AI chatbot built on the OpenAI API</span></li>
-          <li><strong>Social media sentiment</strong><span>Sentiment analysis of Bluesky and Mastodon posts, processed on high-performance computing</span></li>
-          <li><strong>Personal transport detection</strong><span>Computer vision with YOLOv8 to detect specific types of personal transport</span></li>
-          <li><strong>Accessibility helper</strong><span>Speech tool built on OpenAI's Whisper API</span></li>
-          <li><strong>Talent matching</strong><span>Matching people to assignments and tasks, built on exploratory data analysis</span></li>
-          <li><strong>Workforce capability analysis</strong><span>Machine learning to plan capability development across a division</span></li>
-          <li><strong>People analytics platform</strong><span>Power BI platform mapping digital talent capability across a division</span></li>
-        </ul>
+      <section class="block" id="about" aria-labelledby="about-title">
+        <h2 id="about-title">About</h2>
+        <div class="about">
+          <figure class="portrait">
+            <img src="images/rayes.jpg" width="720" height="862" alt="Portrait of Rayes Gifari in a dark blazer and white shirt" loading="lazy" decoding="async">
+          </figure>
+          <div class="about-text">
+            <p>I started on factory floors in Bandung, maintaining boilers and running engineering projects, and spent those years <strong>turning scheduling, maintenance and quotations into structured data</strong>. That led to 3+ years as a data scientist at Telkom Indonesia, building analytics, machine learning and AI for national-scale products, and <strong>teaching 200+ colleagues</strong> to use them (NPS 50+). I'm now in Melbourne finishing a Master of Data Science, looking for <strong>a team that wants data work tied to real business results</strong>.</p>
+            <ol class="path">
+              <li class="now">
+                <span class="year">2026</span>
+                <div class="stage">
+                  <svg class="icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#1d7a52" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M16 29s-9-8-9-15a9 9 0 0 1 18 0c0 7-9 15-9 15z"/><circle cx="16" cy="14" r="3.2"/></svg>
+                  <div><h3>Master of Data Science, University of Melbourne</h3>
+                  <p>Moved to Melbourne. <strong>Graduating in 2027.</strong></p></div>
+                </div>
+              </li>
+              <li>
+                <span class="year">2022–2026</span>
+                <div class="stage">
+                  <svg class="icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#17202f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 27h24"/><path d="M8 27V18M14 27V13M20 27v-7"/><path d="M25 5l1.2 3.3L29.5 9.5l-3.3 1.2L25 14l-1.2-3.3L20.5 9.5l3.3-1.2z" fill="#ffe27a"/></svg>
+                  <div><h3>Data scientist, Telkom Indonesia</h3>
+                  <p>Analytics, machine learning, AI chatbots and data governance for national-scale products. <strong>Promoted in October 2025.</strong></p></div>
+                </div>
+              </li>
+              <li>
+                <span class="year">2022</span>
+                <div class="stage">
+                  <svg class="icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#17202f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="16" cy="17" r="11"/><path d="M16 17l6-6"/><circle cx="16" cy="17" r="1.6" fill="#17202f"/><path d="M8.5 17h2M16 9.5v2M23.5 17h-2M10.7 11.7l1.4 1.4"/><path d="M13 3h6"/></svg>
+                  <div><h3>Engineering manager and certified boiler engineer, PT. Prima Teknik Mandiri Bandung</h3>
+                  <p>Digitised job scheduling, maintenance tracking and spare-parts stock: <strong>50% faster project execution</strong> and <strong>100% on-time delivery</strong>.</p></div>
+                </div>
+              </li>
+              <li>
+                <span class="year">2019</span>
+                <div class="stage">
+                  <svg class="icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#17202f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="16" cy="16" r="11"/><ellipse cx="16" cy="16" rx="4.5" ry="11"/><path d="M5 16h22M7 10h18M7 22h18"/></svg>
+                  <div><h3>Engineering specialist, PT. Prima Teknik Mandiri Bandung</h3>
+                  <p>Took a boiler services business online: its first website, digital quotations and remote assessments. <strong>Sales grew 30% above pre-pandemic levels.</strong></p></div>
+                </div>
+              </li>
+              <li>
+                <span class="year">2015–2019</span>
+                <div class="stage">
+                  <svg class="icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#17202f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12l13-6 13 6-13 6z"/><path d="M9 15v5.5c0 1.8 3.1 3.5 7 3.5s7-1.7 7-3.5V15"/><path d="M29 12v7"/></svg>
+                  <div><h3>Bachelor of Industrial Engineering, Telkom University</h3>
+                  <p>Bandung, Indonesia. <strong>Fifth place in the ASEAN Product Design Competition.</strong></p></div>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
       </section>
 
       <section class="block" id="toolkit" aria-labelledby="toolkit-title">
         <h2 id="toolkit-title">Toolkit</h2>
-        <p class="block-intro">What I've used in production or in the projects above.</p>
+        <p class="block-intro">What I've used in production or in the projects above, and the certifications behind it.</p>
         <div class="toolkit">
           <div>
-            <h3>AI and machine learning</h3>
+            <h3>Business and delivery</h3>
             <ul>
-              <li>LLM agents and multi-agent systems</li>
-              <li>OpenAI, Gemini and Whisper APIs</li>
-              <li>Fine-tuning and knowledge distillation</li>
-              <li>IndoBERT and TF-IDF text models</li>
-              <li>Computer vision with YOLOv8</li>
-              <li>Predictive and statistical modelling</li>
+              <li>Turning business goals into data problems</li>
+              <li>Data reconciliation</li>
+              <li>Data governance and privacy compliance</li>
+              <li>Project management and Agile delivery</li>
+              <li>Stakeholder management</li>
+              <li>Workshops for 200+ people <span>(NPS 50+)</span></li>
             </ul>
           </div>
           <div>
@@ -351,88 +415,41 @@
             </ul>
           </div>
           <div>
-            <h3>Business and delivery</h3>
+            <h3>Machine learning and AI</h3>
             <ul>
-              <li>Turning business goals into data problems</li>
-              <li>Data reconciliation</li>
-              <li>Data governance <span>(CDMP)</span></li>
-              <li>Privacy compliance</li>
-              <li>Project management <span>(PMP)</span></li>
-              <li>Workshops for 200+ people <span>(NPS 50+)</span></li>
+              <li>Predictive and statistical modelling</li>
+              <li>IndoBERT and TF-IDF text models</li>
+              <li>Fine-tuning and knowledge distillation</li>
+              <li>Computer vision with YOLOv8</li>
+              <li>LLM agents and multi-agent systems</li>
+              <li>OpenAI, Gemini and Whisper APIs</li>
             </ul>
           </div>
         </div>
-      </section>
-
-      <section class="block" id="path" aria-labelledby="path-title">
-        <h2 id="path-title">How I got here</h2>
-        <p class="block-intro">I started in industrial engineering, keeping boilers running in factories. That's where I learned that a model only matters if its answer holds up on the floor.</p>
-        <ol class="path">
-          <li>
-            <span class="year">2015–2019</span>
-            <div class="stage">
-              <svg class="icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#17202f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12l13-6 13 6-13 6z"/><path d="M9 15v5.5c0 1.8 3.1 3.5 7 3.5s7-1.7 7-3.5V15"/><path d="M29 12v7"/></svg>
-              <div><h3>Bachelor of Industrial Engineering, Telkom University</h3>
-              <p>Bandung, Indonesia. Fifth place in the ASEAN Product Design Competition.</p></div>
-            </div>
-          </li>
-          <li>
-            <span class="year">2019</span>
-            <div class="stage">
-              <svg class="icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#17202f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="16" cy="16" r="11"/><ellipse cx="16" cy="16" rx="4.5" ry="11"/><path d="M5 16h22M7 10h18M7 22h18"/></svg>
-              <div><h3>Engineering specialist, PT Prima Teknik Mandiri</h3>
-              <p>Took a boiler services business online: its first website, digital quotations and remote assessments. Sales grew 30% above pre-pandemic levels.</p></div>
-            </div>
-          </li>
-          <li>
-            <span class="year">2022</span>
-            <div class="stage">
-              <svg class="icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#17202f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="16" cy="17" r="11"/><path d="M16 17l6-6"/><circle cx="16" cy="17" r="1.6" fill="#17202f"/><path d="M8.5 17h2M16 9.5v2M23.5 17h-2M10.7 11.7l1.4 1.4"/><path d="M13 3h6"/></svg>
-              <div><h3>Engineering manager and certified boiler engineer</h3>
-              <p>Digitised job scheduling, maintenance tracking and spare-parts stock, which made project execution 50% faster.</p></div>
-            </div>
-          </li>
-          <li>
-            <span class="year">2022–2026</span>
-            <div class="stage">
-              <svg class="icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#17202f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 27h24"/><path d="M8 27V18M14 27V13M20 27v-7"/><path d="M25 5l1.2 3.3L29.5 9.5l-3.3 1.2L25 14l-1.2-3.3L20.5 9.5l3.3-1.2z" fill="#ffe27a"/></svg>
-              <div><h3>Data scientist, Telkom Indonesia</h3>
-              <p>AI chatbots, dashboards, reconciliation and data governance for national-scale products. Promoted in October 2025.</p></div>
-            </div>
-          </li>
-          <li class="now">
-            <span class="year">2026</span>
-            <div class="stage">
-              <svg class="icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#1d7a52" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M16 29s-9-8-9-15a9 9 0 0 1 18 0c0 7-9 15-9 15z"/><circle cx="16" cy="14" r="3.2"/></svg>
-              <div><h3>Master of Data Science, University of Melbourne</h3>
-              <p>Moved to Melbourne. Graduating in 2027.</p></div>
-            </div>
-          </li>
-        </ol>
-      </section>
-
-      <section class="block" aria-labelledby="creds-title">
-        <h2 id="creds-title">Certifications</h2>
-        <p class="block-intro">Formal training behind the governance and delivery work.</p>
-        <ul class="creds">
-          <li><strong>Certified Data Management Professional (CDMP)</strong><span>DAMA International</span></li>
-          <li><strong>Project Management Professional (PMP)</strong><span>Project Management Institute</span></li>
-          <li><strong>Google Data Analytics and Business Intelligence</strong><span>Professional certificates</span></li>
-          <li><strong>Google Project Management</strong><span>Professional certificate</span></li>
-          <li><strong>Full Stack Product Management</strong><span>Certificate</span></li>
-          <li><strong>Ahli K3 PUBT</strong><span>Safety expert for boilers and pressure vessels</span></li>
-        </ul>
+        <div class="certs">
+          <h3>Certifications</h3>
+          <ul class="creds">
+            <li><strong>Certified Data Management Professional (CDMP)</strong><span>DAMA International</span></li>
+            <li><strong>Project Management Professional (PMP)</strong><span>Project Management Institute</span></li>
+            <li><strong>Google Data Analytics and Business Intelligence</strong><span>Professional certificates</span></li>
+            <li><strong>Google Project Management</strong><span>Professional certificate</span></li>
+            <li><strong>Full Stack Product Management</strong><span>Certificate</span></li>
+            <li><strong>Ahli K3 PUBT</strong><span>Safety expert for boilers and pressure vessels</span></li>
+          </ul>
+        </div>
       </section>
 
       <section class="contact" id="contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">Building with AI and need it to pay off?</h2>
-        <p>I'm looking for data scientist and AI engineer roles in Melbourne. Email is the fastest way to reach me, and I'm happy to walk through any of this work in detail.</p>
+        <h2 id="contact-title">Need a data scientist who starts with the business problem?</h2>
+        <p>I'm looking for <strong>data scientist and AI engineer roles in Melbourne</strong>. Email is the fastest way to reach me, and I'm happy to walk through any of this work in detail.</p>
         <div class="actions">
           <a class="button primary" href="mailto:rayesgifari23@gmail.com">Email me</a>
-          <a class="button" href="https://github.com/oejanggg">GitHub</a>
-          <a class="button" href="https://www.linkedin.com/in/rayesgifari">LinkedIn</a>
           <a class="button" href="cv.pdf">Download CV</a>
         </div>
+        <p class="text-links">
+          <a href="https://github.com/oejanggg">GitHub</a>
+          <a href="https://www.linkedin.com/in/rayesgifari">LinkedIn</a>
+        </p>
       </section>
     </main>
 
@@ -446,22 +463,17 @@
     </footer>
   </div>
 
+  <script src="theme.js"></script>
   <script src="art.js"></script>
   <script>
     (function () {
-      if (!document.documentElement.classList.contains('js-anim')) return;
-
-      var rows = document.querySelectorAll('.ledger tr.unchecked');
-      rows.forEach(function (row, i) {
-        setTimeout(function () {
-          row.classList.remove('unchecked');
-          row.classList.add('just-matched');
-          setTimeout(function () { row.classList.remove('just-matched'); }, 700);
-        }, 900 + i * 450);
-      });
+      var header = document.querySelector('.site-header');
+      var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 8); };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
 
       var targets = document.querySelectorAll('.reveal');
-      if (!('IntersectionObserver' in window)) {
+      if (!document.documentElement.classList.contains('js-anim') || !('IntersectionObserver' in window)) {
         targets.forEach(function (el) { el.classList.add('in'); });
         return;
       }

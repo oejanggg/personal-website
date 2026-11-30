@@ -6,10 +6,17 @@
   var ctx = canvas.getContext('2d');
   var still = !document.documentElement.classList.contains('js-anim');
 
-  var C = {
-    ink: '#17202f', mid: '#8b94a3', light: '#cdd3dc', rule: '#e6e9ee',
-    match: '#1d7a52', wash: '#e3f2ea', muted: '#5b6474'
-  };
+  // colours come from the page's theme tokens so the artwork follows light and dark mode
+  var C = {};
+  function readColors() {
+    var s = getComputedStyle(document.documentElement);
+    function v(name) { return s.getPropertyValue(name).trim(); }
+    C = {
+      ink: v('--ink'), mid: v('--art-mid'), light: v('--art-light'), rule: v('--rule'),
+      match: v('--match'), wash: v('--match-wash'), muted: v('--muted')
+    };
+  }
+  readColors();
   var FONT = '500 12px "Schibsted Grotesk", system-ui, sans-serif';
   var ROWS = 10;
 
@@ -117,7 +124,7 @@
 
     // labels
     ctx.font = FONT; ctx.fillStyle = C.muted; ctx.textBaseline = 'alphabetic';
-    ctx.fillText('AI output', 0, H * 0.08);
+    ctx.fillText('Possible answers', 0, H * 0.08);
     ctx.fillText('Business goal', filterX - 4, H * 0.08);
 
     // ledger rules on the finished side
@@ -185,6 +192,7 @@
     }).observe(canvas);
   }
   document.addEventListener('visibilitychange', function () { document.hidden ? pause() : play(); });
+  window.addEventListener('themechange', function () { readColors(); if (!running) draw(); });
 
   var t;
   window.addEventListener('resize', function () {
